@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentRide | Book Vehicle</title>
+    <link rel="stylesheet" href="../css/submit.css">
+</head>
+<body>
+    <header>
+        <div class="logo">🚗 RentRide</div>
+        <nav>
+            <a href="vehicles.html">Home</a>
+            <a href="index.html">Login</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="heading">
+            <h1>Book Your <span>Vehicle</span></h1>
+        </div>
+
+        <div class="form-box booking-layout">
+            <form action="submission.html" method="get" id="bookingForm" class="booking-form">
+                <p class="selected-vehicle">Selected Vehicle: <strong id="vehicleName">Not selected</strong></p>
+                <input type="hidden" name="vehicle" id="vehicleInput">
+                <label for="customer">Customer Name</label>
+                <input type="text" id="customer" name="customer" required>
+                <label for="phone">Contact Number</label>
+                <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required>
+                <label for="location">Pickup Location</label>
+                <input type="text" id="location" name="location" required>
+                <label for="startDate">Available From</label>
+                <input type="date" id="startDate" name="startDate" required>
+                <label for="endDate">Available Until</label>
+                <input type="date" id="endDate" name="endDate" required>
+                <input type="hidden" name="dailyPrice" id="dailyPriceInput">
+                <input type="hidden" name="days" id="daysInput">
+                <input type="hidden" name="baseCost" id="baseCostInput">
+                <input type="hidden" name="gst" id="gstInput">
+                <input type="hidden" name="total" id="totalInput">
+                <button type="submit" class="submit-btn">Confirm Booking</button>
+            </form>
+            <aside class="cost-box">
+                <h2>Cost Summary</h2>
+                <div class="cost-row"><span>Price per day</span><strong id="dailyPrice">₹0</strong></div>
+                <div class="cost-row"><span>Rental days</span><strong id="rentalDays">0</strong></div>
+                <div class="cost-row"><span>Base rental cost</span><strong id="baseCost">₹0.00</strong></div>
+                <div class="cost-row"><span>GST (18%)</span><strong id="gstCost">₹0.00</strong></div>
+                <div class="cost-row total-row"><span>Final cost (incl. GST)</span><strong id="finalCost">₹0.00</strong></div>
+                <p class="cost-note">Estimated total. GST is calculated at 18% for this project demonstration.</p>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 RentRide Vehicle Rental Platform. All Rights Reserved.</p>
+    </footer>
+
+        <script src="../js/booking.js"></script>
+</body>
+</html>

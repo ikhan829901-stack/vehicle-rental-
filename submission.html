@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentRide | Booking Submitted</title>
+    <link rel="stylesheet" href="../css/submission.css">
+</head>
+<body>
+    <div class="message">
+        <h1>✓ Booking Submitted</h1>
+        <p>Your booking request has been submitted successfully.</p>
+        <div id="receipt" class="receipt">
+            <h2>Booking Cost Summary</h2>
+            <p>Vehicle: <strong id="receiptVehicle">-</strong></p>
+            <p>Rental days: <strong id="receiptDays">-</strong></p>
+            <p>Daily price: <strong id="receiptDaily">-</strong></p>
+            <p>Base rental: <strong id="receiptBase">-</strong></p>
+            <p>GST (18%): <strong id="receiptGST">-</strong></p>
+            <p class="receipt-total">Final cost: <strong id="receiptTotal">-</strong></p>
+        </div>
+        <a href="vehicles.html">Back to Available Vehicles</a>
+    </div>
+
+    <script>
+        const bookingParams = new URLSearchParams(window.location.search);
+        const money = amount => "₹" + Number(amount || 0).toLocaleString("en-IN", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        document.getElementById("receiptVehicle").textContent = bookingParams.get("vehicle") || "Not provided";
+        document.getElementById("receiptDays").textContent = bookingParams.get("days") || "0";
+        document.getElementById("receiptDaily").textContent = money(bookingParams.get("dailyPrice"));
+        document.getElementById("receiptBase").textContent = money(bookingParams.get("baseCost"));
+        document.getElementById("receiptGST").textContent = money(bookingParams.get("gst"));
+        document.getElementById("receiptTotal").textContent = money(bookingParams.get("total"));
+    </script>
+</body>
+</html>
